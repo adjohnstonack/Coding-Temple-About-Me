@@ -4,7 +4,10 @@ import sqlite3
 conn = sqlite3.connect(":memory:")
 cursor = conn.cursor()
 
-# Create tables
+# -----------------------------
+# Create Tables
+# -----------------------------
+
 cursor.execute("""
 CREATE TABLE departments (
     id INTEGER PRIMARY KEY,
@@ -33,12 +36,15 @@ CREATE TABLE projects (
 )
 """)
 
-# Insert departments
+# -----------------------------
+# Insert Sample Data
+# -----------------------------
+
 departments = [
     (1, "Engineering", "New York"),
     (2, "Human Resources", "Chicago"),
     (3, "Marketing", "Los Angeles"),
-    (4, "Finance", "Dallas")  # No employees assigned
+    (4, "Finance", "Dallas")  # no employees
 ]
 
 cursor.executemany(
@@ -46,7 +52,6 @@ cursor.executemany(
     departments
 )
 
-# Insert employees
 employees = [
     (1, "Alice Johnson", "Software Engineer", 95000, 1),
     (2, "Bob Smith", "Senior Developer", 110000, 1),
@@ -63,7 +68,6 @@ cursor.executemany(
     employees
 )
 
-# Insert projects
 projects = [
     (1, "Website Redesign", 1),
     (2, "Mobile App Launch", 2),
@@ -76,11 +80,14 @@ cursor.executemany(
     projects
 )
 
-# ----------------------------------------
+conn.commit()
+
+# -----------------------------
 # Query 1
-# List all employees with their department name
-# ----------------------------------------
-print("\nQUERY 1: Employees with Department Names (INNER JOIN)")
+# Employees with Department Name
+# -----------------------------
+
+print("\nQUERY 1: Employees with Department Names")
 print("-" * 60)
 
 cursor.execute("""
@@ -91,12 +98,17 @@ ON e.department_id = d.id
 """)
 
 for row in cursor.fetchall():
-    print(f"Employee: {row20} Role: {row22} Department: {row[2]}")
+    print(
+        f"Employee: {row[0]} | "
+        f"Role: {row[1]} | "
+        f"Department: {row[2]}"
+    )
 
-# ----------------------------------------
+# -----------------------------
 # Query 2
-# List all departments, even those with no employees
-# ----------------------------------------
+# All Departments (including empty)
+# -----------------------------
+
 print("\nQUERY 2: All Departments (LEFT JOIN)")
 print("-" * 60)
 
@@ -110,13 +122,18 @@ ORDER BY d.name
 
 for row in cursor.fetchall():
     employee = row[1] if row[1] else "No Employees"
-    print(f"Department: {row20} Employee: {employee}")
 
-# ----------------------------------------
+    print(
+        f"Department: {row[0]} | "
+        f"Employee: {employee}"
+    )
+
+# -----------------------------
 # Query 3
-# List all employees and the projects they lead
-# ----------------------------------------
-print("\nQUERY 3: Employees and Projects They Lead (LEFT JOIN)")
+# Employees and Projects
+# -----------------------------
+
+print("\nQUERY 3: Employees and Projects They Lead")
 print("-" * 60)
 
 cursor.execute("""
@@ -129,12 +146,17 @@ ORDER BY e.name
 
 for row in cursor.fetchall():
     project = row[1] if row[1] else "No Project"
-    print(f"Employee: {row20} Project: {project}")
 
-# ----------------------------------------
+    print(
+        f"Employee: {row[0]} | "
+        f"Project: {project}"
+    )
+
+# -----------------------------
 # Query 4
-# Employees who don't lead any project
-# ----------------------------------------
+# Employees Without Projects
+# -----------------------------
+
 print("\nQUERY 4: Employees Without Projects")
 print("-" * 60)
 
@@ -149,15 +171,18 @@ WHERE p.id IS NULL
 for row in cursor.fetchall():
     print(row[0])
 
-# ----------------------------------------
+# -----------------------------
 # Query 5
-# Projects with lead and department name
-# ----------------------------------------
-print("\nQUERY 5: Projects with Lead and Department")
+# Projects + Lead + Department
+# -----------------------------
+
+print("\nQUERY 5: Projects, Leads, and Departments")
 print("-" * 60)
 
 cursor.execute("""
-SELECT p.title, e.name, d.name
+SELECT p.title,
+       e.name,
+       d.name
 FROM projects p
 JOIN employees e
     ON p.employee_id = e.id
@@ -167,9 +192,10 @@ JOIN departments d
 
 for row in cursor.fetchall():
     print(
-        f"Project: {row30} "
-        f"Lead: {row20} "
+        f"Project: {row[0]} | "
+        f"Lead: {row[1]} | "
         f"Department: {row[2]}"
     )
 
+# Close Connection
 conn.close()
