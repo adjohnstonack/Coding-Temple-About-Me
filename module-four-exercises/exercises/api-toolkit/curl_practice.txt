@@ -1,0 +1,67 @@
+# curl Practice Reference
+# Exercise: Build Your API Testing Toolkit
+# Module 4 — REST API Fundamentals, Lesson 10
+
+# Fill in the expected output for each command after running it in your terminal.
+# Make sure your virtual environment is active (even for curl — it's a separate tool
+# but run from the same terminal).
+
+# ============================================================
+# COMMAND 1: GET all users (formatted output)
+# ============================================================
+# Run this:
+curl https://jsonplaceholder.typicode.com/users | python3 -m json.tool
+
+# What I got:
+The API returned a list of 10 users in JSON format.
+Each user has an ID, name, username, email, address,
+phone number, website, and company information.
+The output was formatted so it was easier to read.
+
+# ============================================================
+# COMMAND 2: GET user 3's todos
+# ============================================================
+# Run this:
+curl "https://jsonplaceholder.typicode.com/todos?userId=3"
+
+# What I got:
+The API returned a list of todos for user 3.
+Each todo has a userId, id, title, and completed status
+# How many todos does user 3 have?
+User 3 has 20 todos.
+# ============================================================
+# COMMAND 3: POST a new post
+# ============================================================
+# Run this:
+curl -X POST https://jsonplaceholder.typicode.com/posts \
+  -H "Content-Type: application/json" \
+  -d '{"title": "My Test Post", "body": "Hello from curl!", "userId": 1}'
+
+# What I got:
+The API returned the following:
+title: My Test Post
+body: Hello from curl!
+userId: 1
+id: 101
+# What id was returned?
+The returned ID was 101.
+The API simulated creating the post but did not save it.
+I used PowerShell Invoke-RestMethod because curl had quoting errors.
+# ============================================================
+# COMMAND 4: Show response headers only (-I flag)
+# ============================================================
+# Run this:
+curl -I https://jsonplaceholder.typicode.com/posts/1
+
+# What I got:
+ The API returned HTTP response headers for post 1.
+# What was the Content-Type?
+Content-Type: application/json; charset=utf-8
+# What caching headers did you see?
+Caching headers:
+Cache-Control: max-age=43200
+ETag: W/"124-yiKdLzqO5gfBrJFr..."
+Expires: -1
+CF-Cache-Status: HIT
+
+The response was JSON, and the cache status showed HIT.
