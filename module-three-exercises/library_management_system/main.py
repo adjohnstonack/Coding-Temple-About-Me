@@ -108,7 +108,7 @@ def handle_add_member():
     member = add_member(name, email)
 
     print(f"Added member: {member.name}")
-
+    print(f"Member ID: {member.id}")
 
 def handle_search_books():
     """Search books by title."""
